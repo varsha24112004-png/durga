@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(135deg, #000000, #0f2027, #2c5364);
+    color: #aeefff;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* LOGIN */
+#loginBox {
+    margin-top: 150px;
+}
+
+.heart {
+    font-size: 90px;
+    cursor: pointer;
+    animation: beat 1s infinite;
+    color: #00cfff;
+}
+
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* CONTENT */
+#content {
+    display: none;
+    margin-top: 40px;
+}
+
+/* TITLE */
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff, 0 0 40px #0077ff;
+}
+
+/* BOX */
+.box {
+    background: rgba(0,0,0,0.5);
+    padding: 25px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 0 20px #00cfff;
+}
+
+/* CAKE */
+.cake {
+    font-size: 80px;
+    animation: bounce 1s infinite;
+    margin: 15px;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-15px);}
+    100% { transform: translateY(0);}
+}
+
+/* PHOTO */
+.photo {
+    width: 200px;
+    border-radius: 15px;
+    margin: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00eaff;
+}
+
+/* MESSAGE BOX */
+#messageBox {
+    display: none;
+    margin-top: 15px;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 400px;
+}
+
+/* FLOAT HEARTS */
+.heart-float {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    color: #00eaff;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1;}
+    100% { transform: translateY(-800px); opacity: 0;}
+}
+#thankYou {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00eaff;
+    color: #aeefff;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <h2>💙A Treasured Surprise Lies Within; Open with Love...💙</h2>
+    <div class="heart" onclick="unlock()">💙</div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+    <div class="box">
+        <div class="cake">🎂</div>
+
+        <!-- PHOTO -->
+        <img src="WhatsApp Image 2026-06-12 at 6.32.56 PM (1).jpeg" class="photo" onclick="showMessage()">
+
+        <!-- MESSAGE -->
+        <div id="messageBox">
+            <p id="customMsg"></p>
+        </div>
+
+        <h1 class="title" id="typing"></h1>
+        <p>You are my happiness ✨</p>
+        <p>Stay blessed always 💙</p>
+    </div>
+</div>
+
+<!-- THANK YOU MESSAGE -->
+<div id="thankYou">
+    <h2>💙 Thank You 💙</h2>
+    <p>
+        Thank you for coming in my life..🥺✨<br>
+    Unplanned love,Unexpected bond,Right time,Right person and that's you.Thank you for being the most beautiful part of my life.All need in life is you and Your love..<br>
+        Always stay happy, blessed & smiling 🫂🌍<br><br>
+
+        Once again…<br>
+        💙 Happiest Birthday Thangameyyy 💙<br>
+        Love you forever 🥰✨
+    </p>
+</div>
+
+<!-- MUSIC -->
+<audio id="music">
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+
+// TYPING EFFECT
+let text = "🎉 Happy Birthday Magaley 💙";
+let index = 0;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80);
+    }
+}
+
+// UNLOCK
+function unlock() {
+    let pass = prompt("Enter Password 💙");
+
+    if(pass === "DuuD Forever") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("content").style.display = "block";
+
+        document.getElementById("music").play();
+        typeEffect();
+
+        // FLOAT HEARTS
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.className = "heart-float";
+            heart.innerHTML = "💙";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+
+    } else {
+        alert("Wrong Password 😢💔");
+    }
+}
+
+// PHOTO CLICK MESSAGE
+function showMessage() {
+
+    let msg = `Thangameyyy…..🌍💎✨
+
+Happy birthday maa🥰🥳.... Nee enaku romba romba special tha words la epdi sollurathu nu kuda theriyala….Words lam pothathu un mela irukkura lova and care aa describe pannurathukku because I LOVE YOU so much thangameyyy🫂😘….
+
+Naa ethir pakkatha time la unexpected aa kedacha oru precious ana gift tha nee enaku like gem mathiri 💎..
+
+Nee enkitta pesurathukku munnadiye Naa unkitta pesanum nu romba aasa patte but epdi pesurathu nu theriyama unnaiya pakka mattum seiven atha unmai😅🥰…
+
+After that konja naal poochu aprm neeya vanthu pesuna appo enakulla avlo happy ya feel pannune ippo varaikkum antha time la Naa epdi feel pannune nu ennala explain panna mudiyala because Naa avlo happy ya feel pannune maa😁😁…
+
+Unkitta romba romba pudichathu na athu Unnoda sirippu tha💙✨….eppavum antha sirippa vitratha yen na siricha tha en ponnu romba cute aa iruppa…🙈
+
+Ethukagavum feel pannatha thangameyy…Unnoda happiness and sad la eppavum Naa unkuda unakaga iruppen maa…
+
+Unaku oru promise pannure ma….
+(Enna situation aa irunthalum yaarukkagavum unnaiya vittu kudukka matten maa ….promise🥺)
+
+Nee enaku thangachi mattum illa … ennoda chella ponnum tha🫂🌍….
+
+Namakulla neraya sanda vanthurukku maa ennala nee hurt agirukka athanala sorry kettukkure….Manichukooo maa🥺….
+
+Innum one year irukku maa…
+52 weeks, 365 days, 525,600 minutes, and 31,536,000 second….
+Inimel oru oru second happy ya iruppom😁🌍✨🥰…..
+
+Onnu mattum nalla purinchukko….
+(You are not just a part of my life, you are gem💎 I got unexpectedly)
+
+Ini ennoda life la Vera yaaru vara mattanga apdiye vanthalum Unnoda place aa yaaralum replace panna mudiyathu maa….
+
+Unnoda place unaku mattum tha promise maa …
+
+Oru advice, olunga time ku saptu maa….
+
+Oru request enmela ethachum kovam iruntha enkitta ketru maa pesama mattum irunthuratha please🥺….
+
+You are not just my sister, you are my daughter, my best friend, my support, my comfort zone and my safe place.
+
+I’m so grateful for every moment we’ve shared, for your kindness, your strength, and your heart that’s always full of love.✨🥰
+
+Once again Happiest Birthday Thangameyyy🥳✨💎…..
+
+I wish you a year filled with happiness, success, peace, and all the dreams your heart wishes for🤗….
+
+May this new year of your life bring you endless smiles, good health, and beautiful memories.
+
+I will always be proud of you and thankful to have you as my daughter….
+
+I love you more than words can ever say🥺💙✨
+
+Love youuuuuu so much thangameyyy 🫂🫂🫂`;
+
+    document.getElementById("customMsg").innerText = msg;
+
+    let box = document.getElementById("messageBox");
+
+    if(box.style.display === "block"){
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
